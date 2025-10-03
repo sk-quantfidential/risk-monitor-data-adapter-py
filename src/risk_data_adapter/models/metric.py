@@ -1,5 +1,5 @@
 """Risk metric domain model."""
-from datetime import datetime
+from datetime import datetime, UTC
 from decimal import Decimal
 from typing import Optional
 
@@ -31,8 +31,8 @@ class RiskMetric(BaseModel):
     confidence_level: float = Field(default=0.95, description="VaR confidence level")
 
     # Audit fields
-    created_at: datetime = Field(default_factory=datetime.utcnow)
-    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     model_config = {"json_schema_extra": {"example": {
         "metric_id": "metric-001",

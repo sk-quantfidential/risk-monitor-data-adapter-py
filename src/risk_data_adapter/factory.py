@@ -61,8 +61,9 @@ class RiskDataAdapter:
                 )
 
                 # Test connection
+                from sqlalchemy import text
                 async with self._postgres_engine.connect() as conn:
-                    await conn.execute("SELECT 1")
+                    await conn.execute(text("SELECT 1"))
 
                 self.connection_status.postgres_connected = True
                 logger.info("PostgreSQL connection established")
@@ -103,7 +104,7 @@ class RiskDataAdapter:
             logger.info("PostgreSQL connection closed")
 
         if self._redis_client:
-            await self._redis_client.close()
+            await self._redis_client.aclose()
             self.connection_status.redis_connected = False
             logger.info("Redis connection closed")
 
@@ -122,12 +123,17 @@ class RiskDataAdapter:
         # Check PostgreSQL
         if self._postgres_engine:
             try:
+                from sqlalchemy import text
                 async with self._postgres_engine.connect() as conn:
-                    result = await conn.execute("SELECT risk.health_check()")
-                    health["postgres"] = {"connected": True, "schema_check": dict(result.fetchone())}
+                    result = await conn.execute(text("SELECT risk.health_check()"))
+                    row = result.fetchone()
+                    # The function returns JSON, asyncpg automatically parses it
+                    schema_check = row[0] if row else None
+                    health["postgres"] = {"connected": True, "schema_check": schema_check}
             except Exception as e:
                 health["postgres"]["error"] = str(e)
                 health["status"] = "degraded"
+                logger.warning("PostgreSQL health check failed", error=str(e))
 
         # Check Redis
         if self._redis_client:

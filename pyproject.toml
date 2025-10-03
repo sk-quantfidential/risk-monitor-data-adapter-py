@@ -55,7 +55,7 @@ allow-direct-references = true
 path = "src/risk_data_adapter/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = [{ include = "risk_data_adapter", from = "src" }]
+packages = ["src/risk_data_adapter"]
 
 [tool.ruff]
 target-version = "py313"

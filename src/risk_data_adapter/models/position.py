@@ -1,5 +1,5 @@
 """Position snapshot domain model."""
-from datetime import datetime
+from datetime import datetime, UTC
 from decimal import Decimal
 from typing import Optional
 
@@ -31,7 +31,7 @@ class PositionSnapshot(BaseModel):
     snapshot_timestamp: datetime = Field(..., description="When snapshot was taken")
 
     # Audit fields
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     model_config = {"json_schema_extra": {"example": {
         "snapshot_id": "snap-001",

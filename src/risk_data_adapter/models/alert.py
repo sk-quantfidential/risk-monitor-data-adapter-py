@@ -1,5 +1,5 @@
 """Risk alert domain model."""
-from datetime import datetime
+from datetime import datetime, UTC
 from decimal import Decimal
 from enum import Enum
 from typing import Optional
@@ -47,8 +47,8 @@ class RiskAlert(BaseModel):
     expires_at: Optional[datetime] = Field(None, description="When alert expires")
 
     # Audit fields
-    created_at: datetime = Field(default_factory=datetime.utcnow)
-    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     model_config = {"json_schema_extra": {"example": {
         "alert_id": "alert-001",

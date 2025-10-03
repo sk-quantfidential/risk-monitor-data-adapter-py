@@ -1,5 +1,5 @@
 """Risk limit domain model."""
-from datetime import datetime
+from datetime import datetime, UTC
 from decimal import Decimal
 from enum import Enum
 from typing import Optional
@@ -39,8 +39,8 @@ class RiskLimit(BaseModel):
     description: Optional[str] = Field(None, description="Human-readable description")
 
     # Audit fields
-    created_at: datetime = Field(default_factory=datetime.utcnow)
-    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     model_config = {"json_schema_extra": {"example": {
         "limit_id": "limit-001",
