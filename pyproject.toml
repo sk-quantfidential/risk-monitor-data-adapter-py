@@ -1,0 +1,104 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "risk-data-adapter"
+version = "0.1.0"
+description = "Data adapter for risk monitoring service with clean architecture persistence"
+authors = [
+    {name = "Trading Ecosystem Team", email = "team@quantfidential.com"},
+]
+dependencies = [
+    # Database drivers
+    "asyncpg>=0.29.0",
+    "sqlalchemy[asyncio]>=2.0.0",
+    "redis>=6.4.0",
+
+    # Data validation and models
+    "pydantic>=2.11.9",
+    "pydantic-settings>=2.10.1",
+
+    # Async utilities
+    "anyio>=4.6.0",
+
+    # Logging
+    "structlog>=24.4.0",
+
+    # Data serialization
+    "orjson>=3.11.3",
+]
+requires-python = ">=3.13"
+
+[project.optional-dependencies]
+dev = [
+    # Testing
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "pytest-cov>=7.0.0",
+    "pytest-mock>=3.15.1",
+
+    # Test data
+    "factory-boy>=3.3.0",
+    "freezegun>=1.5.0",
+
+    # Code quality
+    "ruff>=0.13.1",
+    "mypy>=1.13.0",
+    "black>=24.10.0",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.version]
+path = "src/risk_data_adapter/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/risk_data_adapter"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "UP", "B", "SIM", "I"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=risk_data_adapter",
+    "--cov-report=term-missing",
+    "--cov-fail-under=30",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+]
