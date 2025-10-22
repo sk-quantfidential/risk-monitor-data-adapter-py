@@ -20,7 +20,6 @@ This PR implements multi-instance infrastructure support for **risk-data-adapter
 
 ## Architecture Pattern
 
-
 ## What Changed
 
 See detailed commit-by-commit changes documented in the sections below.
@@ -31,7 +30,6 @@ All validation checks pass:
 - `scripts/validate-all.sh` - All checks passing
 - Unit tests passing
 - Integration tests passing
-
 
 ### Derivation Logic
 
@@ -292,9 +290,9 @@ config = AdapterConfig(
 
 **New Files (1):**
 3. `tests/test_multi_instance_derivation.py` (+295 lines)
-   - 17 comprehensive test scenarios
-   - BDD Given/When/Then format
-   - Complete derivation validation
+- 17 comprehensive test scenarios
+- BDD Given/When/Then format
+- Complete derivation validation
 
 **Total Changes:** 3 files, +404 lines, -2 lines
 
