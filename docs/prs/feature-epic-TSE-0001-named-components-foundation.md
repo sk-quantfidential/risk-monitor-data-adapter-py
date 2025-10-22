@@ -20,6 +20,19 @@ This PR implements multi-instance infrastructure support for **risk-data-adapter
 
 ## Architecture Pattern
 
+
+## What Changed
+
+See detailed commit-by-commit changes documented in the sections below.
+
+## Testing
+
+All validation checks pass:
+- `scripts/validate-all.sh` - All checks passing
+- Unit tests passing
+- Integration tests passing
+
+
 ### Derivation Logic
 
 **Singleton Pattern:**
