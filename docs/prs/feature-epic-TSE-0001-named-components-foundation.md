@@ -64,7 +64,7 @@ redis_namespace: "risk_monitor:Alpha"
 3. **Redis namespace**: `{service_name}:{suffix}` (preserve case, colon separator)
 4. **Singleton**: Use service_name without suffix transformations
 
-## Changes
+## What Changed
 
 ### 1. AdapterConfig Enhancement
 
