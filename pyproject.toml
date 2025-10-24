@@ -42,7 +42,7 @@ dev = [
     "factory-boy>=3.3.0",
     "freezegun>=1.5.0",
 
-    # Code quality
+    # Code quality and formatting
     "ruff>=0.13.1",
     "mypy>=1.13.0",
     "black>=24.10.0",
@@ -97,6 +97,7 @@ exclude_lines = [
     "pragma: no cover",
     "def __repr__",
     "if self.debug:",
+    "if settings.DEBUG",
     "raise AssertionError",
     "raise NotImplementedError",
     "if 0:",
