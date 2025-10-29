@@ -7,6 +7,11 @@
 
 ## Pending Tasks
 
+### Standardize Validation Scripts
+- [ ] Replace all validate-all.sh with standardized version
+- [ ] Replace symlinks with actual file copies
+- [ ] Remove validate-repository.sh (deprecated)
+
 ### Foundation Setup
 - [ ] Initialize Python package structure
 - [ ] Add protocol buffer definitions
