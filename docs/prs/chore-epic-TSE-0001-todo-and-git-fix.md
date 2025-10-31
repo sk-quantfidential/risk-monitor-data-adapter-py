@@ -33,13 +33,19 @@ Updates to Python dependencies for improved compatibility or added functionality
 
 The risk-data-adapter-py service acts as a bridge between the risk-monitor-py service and the rest of the trading ecosystem. Connection issues are a common pain point during development and deployment, making this troubleshooting documentation valuable for the team.
 
-## Test Plan
+## Testing
 
+### Validation Tests
 - [x] Run `bash scripts/validate-all.sh` - passes all checks
 - [x] Test `scripts/test-connection.py` script executes successfully
 - [x] Verify TROUBLESHOOTING.md formatting is correct
 - [x] Confirm markdown linting passes
 - [x] Verify TODO.md exists and is valid
+
+### Functional Tests
+- [x] Connection test script runs without errors
+- [x] TROUBLESHOOTING.md is readable and well-formatted
+- [x] All new files are properly committed
 
 ## Related Issues
 
